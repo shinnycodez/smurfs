@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Smurfs Football Club</title>
+    <!-- Use a modern font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Load Tailwind CSS for utility-first styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2yV+N3x2d3jYl1l1aY554q7+rA/F5w3/52fWw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- New Fixed Navigation Bar -->
+    <nav id="navbar" class="bg-white shadow-lg sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <a href="#" class="text-3xl font-bold text-red-600 uppercase tracking-widest">SMURFS FC</a>
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-800 focus:outline-none p-2 rounded-md">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Desktop navigation links -->
+                <div class="hidden md:flex space-x-8 items-center text-lg font-semibold">
+                    <a href="#introduction" class="text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-home mr-2"></i>Home</a>
+                    <!-- <a href="#history" class="text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-history mr-2"></i>History</a>
+                    <a href="#projects" class="text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-tasks mr-2"></i>Projects</a>
+                    <a href="#events" class="text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-calendar-alt mr-2"></i>Events</a>
+                    <a href="#clubs" class="text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-users mr-2"></i>Clubs</a> -->
+                    <a href="privacy-policy.html" class="text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-book mr-2"></i>Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu dropdown -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white py-2 px-4 shadow-md transition-all duration-300 transform scale-y-0 origin-top">
+            <a href="index.html" class="text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-home mr-2"></i>Home</a>
+            <!-- <a href="#introduction" class="block py-2 text-lg text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-home mr-2"></i>Home</a>
+            <a href="#history" class="block py-2 text-lg text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-history mr-2"></i>History</a>
+            <a href="#projects" class="block py-2 text-lg text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-tasks mr-2"></i>Projects</a>
+            <a href="#events" class="block py-2 text-lg text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-calendar-alt mr-2"></i>Events</a>
+            <a href="#clubs" class="block py-2 text-lg text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-users mr-2"></i>Clubs</a>
+            <a href="#contact" class="block py-2 text-lg text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-envelope mr-2"></i>Contact</a> -->
+            <a href="privacy-policy.html" class="block py-2 text-lg text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-book mr-2"></i>Privacy Policy</a>
+        </div>
+    </nav>
+    
+    <!-- Script for mobile menu toggle -->
+    <script>
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            var mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('scale-y-0');
+        });
+    </script>
+
+    <!-- Main container for the privacy policy content with top padding to account for the fixed navbar -->
+    <div class="mx-auto max-w-4xl bg-white p-8 md:p-12 rounded-xl shadow-lg mt-28">
+        
+        <!-- Header Section -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-red-600 mb-2">Privacy Policy</h1>
+            <p class="text-sm text-gray-600">Smurfs Football Club</p>
+            <p class="text-xs text-gray-500 mt-1">Last updated: August 25th, 2025</p>
+        </header>
+
+        <!-- Privacy Policy Content -->
+        <main class="space-y-8">
+            
+            <!-- Section 1: Introduction -->
+            <section class="border-b border-gray-300 pb-6">
+                <p class="text-base text-gray-700">
+                    Smurfs Football Club (“we,” “our,” “us”) respects your privacy and is committed to protecting your personal data. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our website, engage with us on social media (including Meta platforms such as Facebook and Instagram), or participate in our football programs, events, or services.
+                </p>
+            </section>
+            
+            <!-- Section 2: Information We Collect -->
+            <section class="border-b border-gray-300 pb-6">
+                <h2 class="text-xl sm:text-2xl font-bold mb-4 text-red-500">1. Information We Collect</h2>
+                <p class="mb-2">We may collect the following types of information:</p>
+                <ul class="list-disc list-inside space-y-2 text-gray-700">
+                    <li><strong class="font-semibold">Personal Information:</strong> Name, email address, phone number, date of birth, and emergency contact details when you register with the club, sign up for events, or contact us.</li>
+                    <li><strong class="font-semibold">Payment Information:</strong> Collected securely through trusted third-party payment processors (we do not store card details).</li>
+                    <li><strong class="font-semibold">Technical Information:</strong> IP address, browser type, and usage data when you visit our website.</li>
+                    <li><strong class="font-semibold">Media & Consent:</strong> Photos or videos taken during club activities and events (with prior consent).</li>
+                </ul>
+            </section>
+
+            <!-- Section 3: How We Use Your Information -->
+            <section class="border-b border-gray-300 pb-6">
+                <h2 class="text-xl sm:text-2xl font-bold mb-4 text-red-500">2. How We Use Your Information</h2>
+                <p class="mb-2">We use your information to:</p>
+                <ul class="list-disc list-inside space-y-2 text-gray-700">
+                    <li>Manage registrations, memberships, and participation in football activities.</li>
+                    <li>Communicate with you regarding events, schedules, and updates.</li>
+                    <li>Share news, promotions, or offers (with your consent).</li>
+                    <li>Improve our website, services, and overall user experience.</li>
+                    <li>Comply with legal and safeguarding requirements.</li>
+                </ul>
+            </section>
+            
+            <!-- Section 4: Sharing Your Information -->
+            <section class="border-b border-gray-300 pb-6">
+                <h2 class="text-xl sm:text-2xl font-bold mb-4 text-red-500">3. Sharing Your Information</h2>
+                <p class="text-gray-700">We do not sell or trade your personal information. However, we may share data with:</p>
+                <ul class="list-disc list-inside space-y-2 mt-2 text-gray-700">
+                    <li><strong class="font-semibold">Service Providers:</strong> Trusted third parties (e.g., payment processors, IT services).</li>
+                    <li><strong class="font-semibold">Legal Authorities:</strong> If required by law or to protect the rights and safety of our members.</li>
+                    <li><strong class="font-semibold">Social Media Platforms:</strong> Limited information may be used for promotional purposes with consent.</li>
+                </ul>
+            </section>
+            
+            <!-- Section 5: Data Security -->
+            <section class="border-b border-gray-300 pb-6">
+                <h2 class="text-xl sm:text-2xl font-bold mb-4 text-red-500">4. Data Security</h2>
+                <p class="text-gray-700">We take appropriate technical and organizational measures to protect your personal data from unauthorized access, alteration, disclosure, or destruction.</p>
+            </section>
+
+            <!-- Section 6: Your Rights -->
+            <section class="border-b border-gray-300 pb-6">
+                <h2 class="text-xl sm:text-2xl font-bold mb-4 text-red-500">5. Your Rights</h2>
+                <p class="mb-2">You have the right to:</p>
+                <ul class="list-disc list-inside space-y-2 text-gray-700">
+                    <li>Request access to the personal data we hold about you.</li>
+                    <li>Correct any inaccurate information.</li>
+                    <li>Withdraw consent for marketing communications at any time.</li>
+                    <li>Request deletion of your data, subject to legal or safeguarding obligations.</li>
+                </ul>
+                <p class="mt-4 text-gray-700">To exercise these rights, please contact us at:</p>
+                <div class="flex items-center mt-2">
+                    <span class="mr-2 text-red-600">📧</span>
+                    <a href="mailto:[Insert Club Email]" class="text-red-500 hover:underline">[Insert Club Email]</a>
+                </div>
+            </section>
+
+            <!-- Section 7: Children's Privacy -->
+            <section class="border-b border-gray-300 pb-6">
+                <h2 class="text-xl sm:text-2xl font-bold mb-4 text-red-500">6. Children’s Privacy</h2>
+                <p class="text-gray-700">Smurfs Football Club takes child safeguarding seriously. Personal data of children is only collected with parental/guardian consent and is handled with the highest level of care.</p>
+            </section>
+
+            <!-- Section 8: Cookies & Tracking -->
+            <section class="border-b border-gray-300 pb-6">
+                <h2 class="text-xl sm:text-2xl font-bold mb-4 text-red-500">7. Cookies & Tracking</h2>
+                <p class="text-gray-700">Our website may use cookies to enhance user experience, analyze traffic, and improve services. You can manage or disable cookies in your browser settings.</p>
+            </section>
+            
+            <!-- Section 9: Third-Party Links -->
+            <section class="border-b border-gray-300 pb-6">
+                <h2 class="text-xl sm:text-2xl font-bold mb-4 text-red-500">8. Third-Party Links</h2>
+                <p class="text-gray-700">Our website or social media pages may contain links to external sites. We are not responsible for the privacy practices of those websites.</p>
+            </section>
+            
+            <!-- Section 10: Changes to this Privacy Policy -->
+            <section class="border-b border-gray-300 pb-6">
+                <h2 class="text-xl sm:text-2xl font-bold mb-4 text-red-500">9. Changes to this Privacy Policy</h2>
+                <p class="text-gray-700">We may update this Privacy Policy from time to time. Any changes will be posted on this page with the updated date.</p>
+            </section>
+
+            <!-- Section 11: Contact Us -->
+            <section>
+                <h2 class="text-xl sm:text-2xl font-bold mb-4 text-red-500">10. Contact Us</h2>
+                <p class="text-gray-700 mb-2">If you have any questions about this Privacy Policy or how your data is handled, please contact:</p>
+                <address class="not-italic space-y-1 text-gray-700">
+                    <p><strong class="font-semibold">Smurfs Football Club</strong></p>
+                    <div class="flex items-center">
+                        <span class="mr-2 text-red-600">📧</span>
+                        <a href="mailto:[Insert Email Address]" class="text-red-500 hover:underline">[Insert Email Address]</a>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="mr-2 text-red-600">📍</span>
+                        <p>[Insert Club Address]</p>
+                    </div>
+                </address>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>

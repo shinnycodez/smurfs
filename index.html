@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smurfs Football Club</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Typed.js for the dynamic text effect -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <style>
+        /* Custom font family for a sleek, modern look */
+        .font-smurfs {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Background image and overlay for the hero section */
+        .bg-hero {
+            background-image: url('https://www.smurfsfc.com/Front.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .bg-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        .hero-content {
+            z-index: 2;
+        }
+
+        /* Custom CSS for transitions and animations */
+        .animate-up {
+            transform: translateY(0);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .animate-up:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Navbar on scroll effect */
+        .navbar-scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-smurfs text-gray-800">
+
+    <!-- Navbar with sticky and scroll-based effects -->
+    <nav id="navbar" class="bg-white shadow-lg sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <a href="#" class="text-3xl font-bold text-red-600 uppercase tracking-widest">SMURFS FC</a>
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-800 focus:outline-none p-2 rounded-md">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                        </svg>
+                    </button>
+                </div>
+                <!-- Desktop navigation links -->
+                <div class="hidden md:flex space-x-8 items-center text-lg font-semibold">
+                    <a href="#introduction" class="text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-home mr-2"></i>Home</a>
+                    <a href="#history" class="text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-history mr-2"></i>History</a>
+                    <a href="#projects" class="text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-tasks mr-2"></i>Projects</a>
+                    <a href="#events" class="text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-calendar-alt mr-2"></i>Events</a>
+                    <a href="#clubs" class="text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-users mr-2"></i>Clubs</a>
+                    <a href="#clubs" class="text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-users mr-2"></i>Clubs</a>
+                    <a href="privacy-policy.html" class="text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-book mr-2"></i>Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu dropdown -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white py-2 px-4 shadow-md transition-all duration-300 transform scale-y-0 origin-top">
+            <a href="#introduction" class="block py-2 text-lg text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-home mr-2"></i>Home</a>
+            <a href="#history" class="block py-2 text-lg text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-history mr-2"></i>History</a>
+            <a href="#projects" class="block py-2 text-lg text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-tasks mr-2"></i>Projects</a>
+            <a href="#events" class="block py-2 text-lg text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-calendar-alt mr-2"></i>Events</a>
+            <a href="#clubs" class="block py-2 text-lg text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-users mr-2"></i>Clubs</a>
+             <a href="privacy-policy.html" class="block py-2 text-lg text-gray-800 hover:text-red-600 transition-all duration-300 flex items-center"><i class="fas fa-book mr-2"></i>Privacy Policy</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section with a full-width background image and content overlay -->
+    <header class="bg-hero h-[60vh] flex items-center justify-center text-center text-white relative overflow-hidden">
+        <div class="hero-content p-4 z-10">
+            <h1 class="text-6xl sm:text-7xl font-extrabold tracking-widest uppercase mb-2 animate-fade-in-up">SMURFS</h1>
+            <p class="text-xl sm:text-2xl mt-2 font-medium">Pakistan's <span id="typed-text" class="text-yellow-400"></span></p>
+            <div class="mt-8">
+                <a href="#introduction" class="bg-white text-red-600 font-bold py-3 px-8 rounded-full shadow-lg uppercase hover:bg-gray-200 transition-all duration-300 animate-up">Discover More</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Introduction Section -->
+        <section id="introduction" class="bg-white p-8 md:p-12 my-6 rounded-3xl shadow-lg animate-fade-in">
+            <h2 class="text-3xl font-bold text-red-600 text-center mb-6 uppercase">Introduction</h2>
+            <div class="space-y-4 text-lg text-gray-700 leading-relaxed">
+                <p>Smurfs Football Club, founded in 2018 by Hashim Nawaz Khan & Hamza Wasti, is one of Pakistan's fastest-growing football institutions. With over 38 centers and 10,000+ players across six cities, the club is reshaping grassroots football.</p>
+                <p>From local development to international tournaments, Smurfs FC is proudly putting Pakistan on the global football map.</p>
+            </div>
+            <!-- Stats in a clean grid layout -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center mt-8">
+                <div class="p-6 rounded-xl bg-red-100 text-red-600 animate-up">
+                    <p class="text-5xl font-extrabold">38+</p>
+                    <p class="mt-2 text-red-800 font-semibold">Training Centers</p>
+                </div>
+                <div class="p-6 rounded-xl bg-red-100 text-red-600 animate-up">
+                    <p class="text-5xl font-extrabold">10,000+</p>
+                    <p class="mt-2 text-red-800 font-semibold">Active Players</p>
+                </div>
+                <div class="p-6 rounded-xl bg-red-100 text-red-600 animate-up">
+                    <p class="text-5xl font-extrabold">6</p>
+                    <p class="mt-2 text-red-800 font-semibold">Major Cities</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history" class="bg-white p-8 md:p-12 my-6 rounded-3xl shadow-lg animate-fade-in">
+            <h2 class="text-3xl font-bold text-red-600 text-center mb-6 uppercase">History</h2>
+            <div class="space-y-4 text-lg text-gray-700 leading-relaxed">
+                <p>Smurfs Football Club was founded in 2018 by Hashim Nawaz Khan, a young and passionate football enthusiast driven by a singular vision — to change the landscape of football in Pakistan. With a dream to build something meaningful for the future of the sport, he joined hands with Mr. Hamza Wasti, the person with a record of coaching over 5000 players in Pakistan and together they laid the foundation of what would become one of the most influential football projects in the country.</p>
+                <p>What began as a modest initiative quickly grew into Smurfs Football Academy, an institution committed to grassroots development and professional training. Over the years, this vision transformed into a nationwide movement, with the academy expanding to 38 centers across six major cities in Pakistan, nurturing the talent of over 10,000 young players.</p>
+                <p>Smurfs FC didn’t stop at domestic development. The club has proudly represented Pakistan on the international stage, participating in elite tournaments such as the Asian Championships and the Afro-Asian Football Cup. The team has gone head-to-head with some of the biggest names in world football, including youth sides of FC Barcelona, Paris Saint-Germain, and AC Milan, showcasing Pakistani talent on a global platform.</p>
+                <p>One of the club’s most groundbreaking achievements came when a Smurfs player was signed by Werder Bremen — a landmark moment in Pakistani football history. This transfer marked the first time a player from a Pakistani club signed a professional contract with a German club, establishing Smurfs FC as a true pioneer in international player development.</p>
+                <p>Today, Smurfs Football Club stands not just as a football team, but as a movement for change, a platform for youth, and a symbol of how vision, hard work, and belief can take Pakistani football to the world stage.</p>
+            </div>
+        </section>
+
+        <!-- Foundations Section -->
+        <section id="foundations" class="bg-white p-8 md:p-12 my-6 rounded-3xl shadow-lg animate-fade-in">
+            <h2 class="text-3xl font-bold text-red-600 text-center mb-6 uppercase">Foundations</h2>
+            <div class="space-y-4 text-lg text-gray-700 leading-relaxed">
+                <p>Smurfs Foundation was launched in 2019 by Smurfs Football Academy as a way to give back to the community. Since its inception, the foundation has played an active role in social welfare, especially during times of need. During the COVID-19 pandemic, it distributed around 5,000 ration packages, reaching over 50,000 individuals through various Ramadan campaigns. Driven by compassion and community spirit, Smurfs continues to lead meaningful initiatives through its foundation work.</p>
+                <p>What began as a modest initiative quickly grew into Smurfs Football Academy, an institution committed to grassroots development and professional training. Over the years, this vision transformed into a nationwide movement, with the academy expanding to 38 centers across six major cities in Pakistan, nurturing the talent of over 10,000 young players.</p>
+            </div>
+        </section>
+
+        <!-- Projects Section with a better grid layout -->
+        <section id="projects" class="bg-white p-8 md:p-12 my-6 rounded-3xl shadow-lg animate-fade-in">
+            <h2 class="text-3xl font-bold text-red-600 text-center mb-6 uppercase">Projects</h2>
+            <p class="text-center text-lg text-gray-700 mb-8">Our initiatives are designed to transform Pakistani football through strategic development programs and international collaborations.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-gray-50 p-6 rounded-2xl shadow-sm text-center animate-up transform transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-hands-helping text-4xl text-red-600 mb-4"></i>
+                    <h4 class="text-xl font-semibold text-red-600 mb-2">Community Outreach</h4>
+                    <p class="text-gray-700">Bringing football to underserved communities across Pakistan, making the sport accessible to all children regardless of their background.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl shadow-sm text-center animate-up transform transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-child text-4xl text-red-600 mb-4"></i>
+                    <h4 class="text-xl font-semibold text-red-600 mb-2">Youth Development</h4>
+                    <p class="text-gray-700">Comprehensive training programs designed to nurture young talent from grassroots level to professional standards.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl shadow-sm text-center animate-up transform transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-globe-americas text-4xl text-red-600 mb-4"></i>
+                    <h4 class="text-xl font-semibold text-red-600 mb-2">International Exchange</h4>
+                    <p class="text-gray-700">Partnerships with global football institutions to provide Pakistani players with international exposure and opportunities.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl shadow-sm text-center animate-up transform transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-trophy text-4xl text-red-600 mb-4"></i>
+                    <h4 class="text-xl font-semibold text-red-600 mb-2">Elite Competitions</h4>
+                    <p class="text-gray-700">Organizing and participating in high-level tournaments to showcase Pakistani football talent on national and international stages.</p>
+                </div>
+            </div>
+            <div class="text-center mt-8">
+                <a href="#" class="inline-block bg-red-600 text-white font-bold py-3 px-8 rounded-full uppercase hover:bg-red-700 transition-all duration-300 animate-up">Learn More About Our Projects</a>
+            </div>
+        </section>
+
+        <!-- Elite Project Section -->
+        <section class="bg-red-600 text-white p-8 md:p-12 my-6 rounded-3xl text-center shadow-lg animate-fade-in">
+            <h3 class="text-3xl font-bold mb-4">Elite Project</h3>
+            <p class="text-lg leading-relaxed mb-6">Smurfs Elite is a flagship youth development project launched by Smurfs Football Academy in 2024, designed to nurture top talent from age groups 2010–11 to 2015–16. Each age group features a selective cohort of 20 players who undergo a full-year, high-performance development program led by UEFA-licensed coaches. The program focuses on technical, tactical, and physical growth, with a strong emphasis on international exposure—participating in prestigious tournaments like the Sumai Cup and the Afro-Asian Championship. Smurfs Elite stands as a one-of-its-kind pathway for young footballers aiming to reach the highest levels of the game.</p>
+            <a href="#" class="inline-block bg-white text-red-600 font-bold py-3 px-8 rounded-full uppercase hover:bg-gray-200 transition-all duration-300 animate-up">Explore Elite Project</a>
+        </section>
+
+        <!-- Afro Asian Championship Section -->
+        <section class="bg-white p-8 md:p-12 my-6 rounded-3xl shadow-lg text-center animate-fade-in">
+            <div class="relative w-full h-100 overflow-hidden rounded-xl mb-6">
+                <img src="https://www.smurfsfc.com/upcoming%20event.jpg" alt="Afro Asian Championship" class="w-full h-full object-cover rounded-xl transition-all duration-300 hover:scale-105">
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 uppercase">AFRO ASIAN ACADEMY CHAMPIONSHIP</h3>
+            <p class="text-lg text-gray-600 mt-2">DOHA, QATAR</p>
+            <p class="text-lg font-semibold text-red-600 mt-1">9-15 AUGUST 2025</p>
+            <p class="mt-4 text-gray-700">Join Smurfs FC at this prestigious international tournament.</p>
+        </section>
+
+        <!-- Events Section with a modern grid layout -->
+        <section id="events" class="bg-white p-8 md:p-12 my-6 rounded-3xl shadow-lg animate-fade-in">
+            <h2 class="text-3xl font-bold text-red-600 text-center mb-6 uppercase">Events</h2>
+            <p class="text-center text-lg text-gray-700 mb-8">Join us for exciting tournaments, training camps, and community events that bring Pakistani football together.</p>
+            <h3 class="text-2xl font-bold mb-4 text-gray-800">Upcoming Events</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-gray-50 p-6 rounded-2xl shadow-sm text-center animate-up transform transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-futbol text-4xl text-red-600 mb-4"></i>
+                    <h4 class="text-xl font-semibold text-red-600 mb-2">Afro Asian Championship</h4>
+                    <p class="text-gray-800">August 9-16, 2025</p>
+                    <p class="text-gray-600">Lusail Stadium, Qatar</p>
+                    <p class="text-gray-500">TBD</p>
+                    <p class="mt-4 text-gray-700 text-sm">A prestigious international tournament bringing together top football academies from Africa and Asia.</p>
+                    <a href="#" class="inline-block bg-red-600 text-white font-bold py-2 px-4 rounded-full uppercase text-sm mt-4 hover:bg-red-700 transition-all duration-300">Register for Event</a>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl shadow-sm text-center animate-up transform transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-th text-4xl text-red-600 mb-4"></i>
+                    <h4 class="text-xl font-semibold text-red-600 mb-2">Sumai Cup Thailand</h4>
+                    <p class="text-gray-800">September 20-28, 2025</p>
+                    <p class="text-gray-600">TBD, Thailand</p>
+                    <p class="text-gray-500">TBD</p>
+                    <p class="mt-4 text-gray-700 text-sm">An exciting competition in Thailand, showcasing young football talent on an international stage.</p>
+                    <a href="#" class="inline-block bg-red-600 text-white font-bold py-2 px-4 rounded-full uppercase text-sm mt-4 hover:bg-red-700 transition-all duration-300">Register for Event</a>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl shadow-sm text-center animate-up transform transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-list-ol text-4xl text-red-600 mb-4"></i>
+                    <h4 class="text-xl font-semibold text-red-600 mb-2">Liga Smurfia SVI</h4>
+                    <p class="text-gray-800">October 2025</p>
+                    <p class="text-gray-600">Multiple Smurfs Grounds</p>
+                    <p class="text-gray-500">TBD</p>
+                    <p class="mt-4 text-gray-700 text-sm">A massive event with 350 teams competing across multiple Smurfs Grounds for the Liga Smurfia SVI title.</p>
+                    <a href="#" class="inline-block bg-red-600 text-white font-bold py-2 px-4 rounded-full uppercase text-sm mt-4 hover:bg-red-700 transition-all duration-300">Register for Event</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clubs Section -->
+        <section id="clubs" class="bg-white p-8 md:p-12 my-6 rounded-3xl shadow-lg animate-fade-in">
+            <h2 class="text-3xl font-bold text-red-600 text-center mb-6 uppercase">Clubs</h2>
+            <p class="text-center text-lg text-gray-700 mb-8">Our competitive teams represent the pinnacle of Pakistani football, competing at national and international levels across all age groups and genders.</p>
+            <div class="grid md:grid-cols-3 gap-6 text-center">
+                <div class="bg-gray-50 p-6 rounded-2xl shadow-sm animate-up transform transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-male text-4xl text-red-600 mb-4"></i>
+                    <h4 class="text-xl font-semibold text-red-600 mb-2">Men's Senior Team</h4>
+                    <p class="text-gray-700">Our premier team competing in national and international tournaments, representing Pakistani football at the highest level.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl shadow-sm animate-up transform transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-female text-4xl text-red-600 mb-4"></i>
+                    <h4 class="text-xl font-semibold text-red-600 mb-2">Women's Team</h4>
+                    <p class="text-gray-700">Pioneering women's football in Pakistan, breaking barriers and inspiring the next generation of female footballers.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl shadow-sm animate-up transform transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-running text-4xl text-red-600 mb-4"></i>
+                    <h4 class="text-xl font-semibold text-red-600 mb-2">Youth Teams</h4>
+                    <p class="text-gray-700">Multiple age-group teams from U-12 to U-18, developing future stars through structured training and competition.</p>
+                </div>
+            </div>
+            <div class="text-center mt-8">
+                <a href="#" class="inline-block bg-red-600 text-white font-bold py-3 px-8 rounded-full uppercase hover:bg-red-700 transition-all duration-300 animate-up">Join Our Teams</a>
+            </div>
+        </section>
+
+        <!-- Trials Call to Action -->
+        <section class="bg-white p-8 md:p-12 my-6 rounded-3xl shadow-lg text-center animate-fade-in">
+            <p class="text-lg text-gray-700 mb-4">Are you ready to be part of Pakistan's football revolution? Trials are held regularly across all our centers.</p>
+            <a href="#" class="inline-block bg-red-600 text-white font-bold py-3 px-8 rounded-full uppercase hover:bg-red-700 transition-all duration-300 animate-up">Apply for Trials</a>
+        </section>
+
+        <!-- Men's Team Section with more engaging stats -->
+        <section class="bg-red-600 text-white p-8 md:p-12 my-6 rounded-3xl text-center shadow-lg animate-fade-in">
+            <h3 class="text-3xl font-bold mb-4">Men's Team</h3>
+            <p class="text-lg leading-relaxed mb-6">Our premier men's team represents the pinnacle of Pakistani football, competing at the highest levels nationally and internationally.</p>
+            <p class="text-xl font-semibold mb-2">Champions on the Field</p>
+            <p class="text-lg mb-6">Representing Pakistan with pride and excellence</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="p-4 bg-red-700 rounded-xl animate-up">
+                    <p class="text-4xl sm:text-5xl font-extrabold">25+</p>
+                    <p class="mt-2 text-sm md:text-base">Professional Players</p>
+                </div>
+                <div class="p-4 bg-red-700 rounded-xl animate-up">
+                    <p class="text-4xl sm:text-5xl font-extrabold">50+</p>
+                    <p class="mt-2 text-sm md:text-base">International Matches</p>
+                </div>
+                <div class="p-4 bg-red-700 rounded-xl animate-up">
+                    <p class="text-4xl sm:text-5xl font-extrabold">15+</p>
+                    <p class="mt-2 text-sm md:text-base">Tournament Wins</p>
+                </div>
+                <div class="p-4 bg-red-700 rounded-xl animate-up">
+                    <p class="text-4xl sm:text-5xl font-extrabold">7+</p>
+                    <p class="mt-2 text-sm md:text-base">Years Active</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section with a visual timeline effect -->
+        <section class="bg-white p-8 md:p-12 my-6 rounded-3xl shadow-lg animate-fade-in">
+            <h2 class="text-3xl font-bold text-red-600 text-center mb-6 uppercase">Achievements</h2>
+            <div class="relative pl-6 sm:pl-10 space-y-8">
+                <div class="absolute left-0 top-0 bottom-0 w-1 bg-red-600 rounded-full"></div>
+                <div class="relative border-l-4 border-red-600 pl-4 sm:pl-6 pt-2 pb-2 transition-all duration-300 transform hover:translate-x-2">
+                    <div class="absolute w-4 h-4 rounded-full bg-red-600 left-[-8px] sm:left-[-10px] top-1/2 -translate-y-1/2"></div>
+                    <h4 class="text-xl font-semibold text-gray-800">Premier League Champions S1</h4>
+                    <p class="text-gray-600">Multiple Venues, Rawalpindi</p>
+                    <p class="text-gray-700 mt-2">Season 1 Premier League champions, showcasing exceptional skill and teamwork throughout the tournament.</p>
+                </div>
+                <div class="relative border-l-4 border-red-600 pl-4 sm:pl-6 pt-2 pb-2 transition-all duration-300 transform hover:translate-x-2">
+                    <div class="absolute w-4 h-4 rounded-full bg-red-600 left-[-8px] sm:left-[-10px] top-1/2 -translate-y-1/2"></div>
+                    <h4 class="text-xl font-semibold text-gray-800">Premier League Champions S4</h4>
+                    <p class="text-gray-600">Multiple Venues, Islamabad</p>
+                    <p class="text-gray-700 mt-2">Season 4 Premier League victory, demonstrating consistent excellence and competitive spirit.</p>
+                </div>
+                <div class="relative border-l-4 border-red-600 pl-4 sm:pl-6 pt-2 pb-2 transition-all duration-300 transform hover:translate-x-2">
+                    <div class="absolute w-4 h-4 rounded-full bg-red-600 left-[-8px] sm:left-[-10px] top-1/2 -translate-y-1/2"></div>
+                    <h4 class="text-xl font-semibold text-gray-800">JPL Champions S1 & S2</h4>
+                    <p class="text-gray-600">Multiple Venues, Lahore</p>
+                    <p class="text-gray-700 mt-2">Back-to-back Junior Premier League championships in Seasons 1 and 2, highlighting our development program success.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Join Men's Team CTA -->
+        <section class="bg-red-600 text-white p-8 md:p-12 my-6 rounded-3xl text-center shadow-lg animate-fade-in">
+            <h3 class="text-2xl font-bold mb-4">Join Our Men's Team</h3>
+            <p class="text-lg leading-relaxed mb-6">Think you have what it takes to compete at the highest level? Our men's team is always looking for exceptional talent.</p>
+            <a href="#" class="inline-block bg-white text-red-600 font-bold py-3 px-8 rounded-full uppercase hover:bg-gray-200 transition-all duration-300 animate-up">Apply for Trials</a>
+        </section>
+
+
+        <!-- New Contact Section with a modern layout -->
+     
+    </main>
+
+    <!-- Full-featured Footer with links and social media icons -->
+    <footer class="bg-red-600 text-white-400 py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <!-- About Section -->
+            <div>
+                <h4 class="text-xl font-bold text-white uppercase mb-4">Smurfs FC</h4>
+                <p class="text-sm">Pakistan's fastest-growing football institution, dedicated to developing grassroots talent and making a global impact.</p>
+            </div>
+            <!-- Quick Links -->
+            <div>
+                <h4 class="text-xl font-bold text-white uppercase mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#introduction" class="hover:text-red-600 transition-all duration-300">Home</a></li>
+                    <li><a href="#history" class="hover:text-red-600 transition-all duration-300">History</a></li>
+                    <li><a href="#projects" class="hover:text-red-600 transition-all duration-300">Projects</a></li>
+                    <li><a href="#events" class="hover:text-red-600 transition-all duration-300">Events</a></li>
+                    <li><a href="#clubs" class="hover:text-red-600 transition-all duration-300">Clubs</a></li>
+                    
+                </ul>
+            </div>
+            <!-- Social Media -->
+            <div>
+                <h4 class="text-xl font-bold text-white uppercase mb-4">Follow Us</h4>
+                <div class="flex space-x-4 text-2xl">
+                    <a href="#" class="hover:text-red-600 transition-all duration-300"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-red-600 transition-all duration-300"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover:text-red-600 transition-all duration-300"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-red-600 transition-all duration-300"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <!-- Contact Info -->
+            <div>
+                <h4 class="text-xl font-bold text-white uppercase mb-4">Contact Info</h4>
+                <p class="text-sm">Email: <a href="mailto:info@smurfsfc.com" class="hover:text-red-600 transition-all duration-300">info@smurfsfc.com</a></p>
+                <p class="text-sm mt-2">Phone: +92 300 1234567</p>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center mt-8 pt-8 border-t border-gray-700">
+            <p class="text-sm text-gray-500">&copy; <span id="current-year"></span> Smurfs Football Club. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for dynamic effects -->
+    <script>
+        // Typed.js for the hero section's dynamic text
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const typed = new Typed('#typed-text', {
+                strings: ['Football Revolution.', 'Grassroots Development.', 'Pioneers.'],
+                typeSpeed: 50,
+                backSpeed: 30,
+                loop: true,
+                showCursor: false,
+                smartBackspace: true
+            });
+        });
+
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('scale-y-0');
+            mobileMenu.classList.toggle('scale-y-100');
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                // Close mobile menu after clicking a link
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('scale-y-100');
+                    mobileMenu.classList.add('scale-y-0');
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+
+        // Set current year in the footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
